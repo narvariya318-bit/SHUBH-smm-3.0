@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title class="site-title">Shubh SMM Panel - Elite Social Media Growth</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- QRious QR Code Generator (Loaded synchronously in head for instant offline QR generation) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            brand: ['Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            indigo: {
+              50: '#f4f3ff',
+              100: '#e0dbff',
+              200: '#c2b8ff',
+              300: '#9b8aff',
+              400: '#755eff',
+              500: '#583df5',
+              600: '#4323eb',
+              700: '#3419cc',
+              800: '#2813a3',
+              900: '#1d0e7a',
+              950: '#0e054a',
+            },
+            slate: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Outfit:wght@800;900&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      width: 100%;
+      position: relative;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 20s linear infinite;
+    }
+    .glow-indigo {
+      box-shadow: 0 4px 20px -2px rgba(88, 61, 245, 0.12), 0 0 15px -3px rgba(88, 61, 245, 0.08);
+    }
+    .dark .glow-indigo {
+      box-shadow: 0 10px 35px -5px rgba(88, 61, 245, 0.25), 0 0 25px -5px rgba(88, 61, 245, 0.15);
+    }
+    .glow-rose {
+      box-shadow: 0 4px 20px -2px rgba(244, 63, 94, 0.12);
+    }
+    .dark .glow-rose {
+      box-shadow: 0 10px 35px -5px rgba(244, 63, 94, 0.25);
+    }
+    .text-glow {
+      text-shadow: 0 0 10px rgba(88, 61, 245, 0.4);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .dark .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    /* Exquisite micro-interactions & modern aesthetic */
+    .bento-card {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.15);
+    }
+    .dark .bento-card:hover {
+      box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.35);
+    }
+    .mobile-tab-item {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-slate-50 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-200 dark:selection:bg-indigo-900 transition-colors duration-300 relative overflow-x-hidden">
+
+  <!-- SMM Panel Global Premium Loader -->
+  <div id="smm-global-loader" class="fixed inset-0 bg-slate-950 z-[9999] flex flex-col items-center justify-center transition-all duration-500 ease-in-out">
+    <div class="relative flex items-center justify-center">
+      <!-- Outer glowing spinning ring -->
+      <div class="w-16 h-16 rounded-full border-2 border-slate-800 border-t-indigo-500 animate-spin"></div>
+      <!-- Inner branding initials -->
+      <div class="absolute font-brand font-black text-white text-sm tracking-widest">S</div>
+    </div>
+    <div class="mt-6 text-center">
+      <span class="block font-brand font-black text-sm tracking-[0.25em] text-white uppercase leading-none">SHUBH SMM</span>
+      <p class="text-[9px] text-slate-500 font-bold uppercase tracking-[0.2em] mt-3 animate-pulse">Connecting SMM Gateway...</p>
+    </div>
+  </div>
+
+  <!-- Glowing Ambient Background Accents wrapped in an overflow-hidden container to prevent layout shifting -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute top-20 left-1/2 -translate-x-[400px] w-[350px] h-[350px] bg-indigo-400/10 dark:bg-indigo-500/5 rounded-full blur-[80px]"></div>
+    <div class="absolute top-[400px] left-1/2 translate-x-[150px] w-[300px] h-[300px] bg-emerald-400/10 dark:bg-emerald-500/5 rounded-full blur-[70px]"></div>
+    <div class="absolute bottom-20 left-1/2 -translate-x-[300px] w-[400px] h-[400px] bg-purple-400/10 dark:bg-purple-500/5 rounded-full blur-[90px]"></div>
+  </div>
+
+  <!-- Announcement Ticker -->
+  <div id="announcement-banner" class="hidden"></div>
+
+  <!-- Main View Container -->
+  <main id="main-content" class="flex-1 max-w-lg w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+    
+    <!-- ------------------------------------------------------------- -->
+    <!-- VIEW 1: HOME PAGE -->
+    <!-- ------------------------------------------------------------- -->
+    <section id="view-home" class="space-y-8 animate-fade-in">
+      
+      <!-- Sleek Branding Row -->
+      <div class="flex items-center justify-between pb-1.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-[#5B3DF5] flex items-center justify-center shadow-lg shadow-indigo-500/20 font-black text-white text-base font-brand">
+            S
+          </div>
+          <div>
+            <span class="block font-brand font-black text-base tracking-widest text-slate-900 dark:text-white uppercase leading-none">SHUBH SMM</span>
+            <span class="block text-[8px] text-indigo-500 dark:text-indigo-400 font-extrabold uppercase tracking-wider mt-1">Elite SMM Panel</span>
+          </div>
+        </div>
+        
+        <!-- Premium Live Support Button -->
+        <a href="#" class="wa-link px-4 py-2 rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/5 text-[#22c55e] hover:bg-[#22c55e] hover:text-white border border-emerald-500/20 transition-all duration-300 text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm active:scale-95">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Support
+        </a>
+      </div>
+      
+
+
+      <!-- Wallet Balance Card (Fresh modern bento-style white/slate theme matching user's reference) -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-[2.5rem] p-6 shadow-sm text-slate-800 dark:text-white relative overflow-hidden transition-all duration-300">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
+          <!-- Left side: Available Balance details -->
+          <div class="space-y-1">
+            <span class="block text-[10px] text-slate-400 dark:text-slate-500 font-black uppercase tracking-widest leading-none">YOUR SMM WALLET</span>
+            <div class="flex items-baseline gap-1.5">
+              <span id="wallet-balance-display-home" class="text-3xl sm:text-4xl font-black block leading-none text-slate-900 dark:text-white select-all">₹0.00</span>
+              <span class="text-xs text-indigo-500 dark:text-indigo-400 font-black uppercase tracking-wider">INR</span>
+            </div>
+            <span class="block text-[9px] text-emerald-500 font-bold uppercase tracking-wider">● Wallet active &amp; verified</span>
+          </div>
+
+          <!-- Right side: Quick deposit input & button -->
+          <div class="flex-1 max-w-sm space-y-2">
+            <div class="flex gap-2">
+              <input type="number" id="home-deposit-amount" placeholder="₹ Enter Deposit Amount..." class="flex-1 px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-2xl focus:border-[#5B3DF5] outline-none text-xs font-bold transition">
+              <button onclick="window.handleHomeAddFunds()" class="px-5 py-3 bg-[#5B3DF5] hover:bg-[#8B5CF6] text-white rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center transition active:scale-95 shadow-sm cursor-pointer">
+                Add Funds
+              </button>
+            </div>
+            <!-- Quick select chips -->
+            <div id="home-chips-container" class="grid grid-cols-4 gap-1.5">
+              <button id="home-chip-30" onclick="window.selectHomeDepositChip(30)" class="py-1.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 text-[10px] font-black text-slate-500 dark:text-slate-400 hover:border-indigo-500 transition cursor-pointer">₹30</button>
+              <button id="home-chip-50" onclick="window.selectHomeDepositChip(50)" class="py-1.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 text-[10px] font-black text-slate-500 dark:text-slate-400 hover:border-indigo-500 transition cursor-pointer">₹50</button>
+              <button id="home-chip-80" onclick="window.selectHomeDepositChip(80)" class="py-1.5 border border-[#5B3DF5] rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 text-[10px] font-black text-[#5B3DF5] dark:text-indigo-400 cursor-pointer">₹80</button>
+              <button id="home-chip-120" onclick="window.selectHomeDepositChip(120)" class="py-1.5 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-950 text-[10px] font-black text-slate-500 dark:text-slate-400 hover:border-indigo-500 transition cursor-pointer">₹120</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Column Actions Grid -->
+      <div class="grid grid-cols-4 gap-2.5">
+        <button onclick="navigateTo('services')" class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-[1.25rem] p-3 flex flex-col items-center justify-center text-center shadow-sm hover:border-[#5B3DF5] hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+          <span class="text-xl mb-1">📋</span>
+          <span class="block text-[10px] font-black text-slate-900 dark:text-white uppercase tracking-wide leading-tight">Services</span>
+          <span class="text-[7.5px] text-slate-400 font-bold block mt-0.5 uppercase leading-none">View All</span>
+        </button>
+        <button onclick="navigateTo('add-money')" class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-[1.25rem] p-3 flex flex-col items-center justify-center text-center shadow-sm hover:border-[#5B3DF5] hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+          <span class="text-xl mb-1">💳</span>
+          <span class="block text-[10px] font-black text-slate-900 dark:text-white uppercase tracking-wide leading-tight">Deposit</span>
+          <span class="text-[7.5px] text-slate-400 font-bold block mt-0.5 uppercase leading-none font-sans">Add Funds</span>
+        </button>
+        <button onclick="navigateTo('track')" class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-[1.25rem] p-3 flex flex-col items-center justify-center text-center shadow-sm hover:border-[#5B3DF5] hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+          <span class="text-xl mb-1">📦</span>
+          <span class="block text-[10px] font-black text-slate-900 dark:text-white uppercase tracking-wide leading-tight">Orders</span>
+          <span class="text-[7.5px] text-slate-400 font-bold block mt-0.5 uppercase leading-none font-sans">Track Status</span>
+        </button>
+        <button onclick="navigateTo('contact')" class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 rounded-[1.25rem] p-3 flex flex-col items-center justify-center text-center shadow-sm hover:border-[#5B3DF5] hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+          <span class="text-xl mb-1">💬</span>
+          <span class="block text-[10px] font-black text-slate-900 dark:text-white uppercase tracking-wide leading-tight">Support</span>
+          <span class="text-[7.5px] text-slate-400 font-bold block mt-0.5 uppercase leading-none font-sans">Live Chat</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Live SMM Packages (Active top services list populated from app.js) -->
+      <div class="space-y-4 animate-fade-in">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">⚡ Live Verified Services</h3>
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+        </div>
+        <div id="home-top-services-list" class="space-y-3.5">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+
+
+
+      <!-- STATS SECTION: Modern Bento Cards with Hover Animation -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Card 1 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/80 rounded-[20px] p-5 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300">
+          <span class="text-2xl mb-1">👥</span>
+          <span id="active-users-display" class="block text-lg font-black text-slate-900 dark:text-white mt-1">250K+</span>
+          <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider">Active Users</span>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/80 rounded-[20px] p-5 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300">
+          <span class="text-2xl mb-1">📦</span>
+          <span id="total-orders-display" class="block text-lg font-black text-[#5B3DF5] dark:text-indigo-400 mt-1">220K+</span>
+          <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider">Total Orders</span>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/80 rounded-[20px] p-5 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300">
+          <span class="text-2xl mb-1">🔥</span>
+          <span id="today-orders-display" class="block text-lg font-black text-[#5B3DF5] dark:text-indigo-400 mt-1">9,120+</span>
+          <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider">Daily Orders</span>
+        </div>
+        <!-- Card 4 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/80 rounded-[20px] p-5 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-lg hover:scale-[1.03] transition-all duration-300">
+          <span class="text-2xl mb-1">✅</span>
+          <span id="satisfaction-display" class="block text-lg font-black text-[#5B3DF5] dark:text-indigo-400 mt-1">99.9%</span>
+          <span class="text-[9px] font-black uppercase text-slate-400 tracking-wider">Success Rate</span>
+        </div>
+      </div>
+
+      <!-- TRUST SECTION (PREMIUM BADGES) -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/80 rounded-[2.5rem] p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="text-center space-y-1.5 max-w-md mx-auto">
+          <span class="text-[9.5px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest block">GUARANTEED SATISFACTION</span>
+          <h3 class="text-lg font-brand font-black text-slate-950 dark:text-white uppercase tracking-tight">Why Choose SHUBH SMM</h3>
+          <p class="text-[11px] text-slate-500 leading-normal font-medium">India's most trusted partner for social media expansion.</p>
+        </div>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+          <!-- Badge 1 -->
+          <div class="flex items-center gap-3 p-3.5 bg-indigo-50/30 dark:bg-slate-950/40 rounded-2xl border border-indigo-500/5 hover:border-indigo-500/10 hover:scale-[1.02] transition-all duration-300">
+            <span class="text-lg shrink-0">✅</span>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-wide">Instant Delivery</span>
+              <span class="text-[9px] text-slate-400 font-bold block mt-0.5 leading-none">START IN 1 MIN</span>
+            </div>
+          </div>
+          <!-- Badge 2 -->
+          <div class="flex items-center gap-3 p-3.5 bg-indigo-50/30 dark:bg-slate-950/40 rounded-2xl border border-indigo-500/5 hover:border-indigo-500/10 hover:scale-[1.02] transition-all duration-300">
+            <span class="text-lg shrink-0">💳</span>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-wide">Secure Payments</span>
+              <span class="text-[9px] text-slate-400 font-bold block mt-0.5 leading-none">UPI &amp; CARD DEPOSITS</span>
+            </div>
+          </div>
+          <!-- Badge 3 -->
+          <div class="flex items-center gap-3 p-3.5 bg-indigo-50/30 dark:bg-slate-950/40 rounded-2xl border border-indigo-500/5 hover:border-indigo-500/10 hover:scale-[1.02] transition-all duration-300">
+            <span class="text-lg shrink-0">🔌</span>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-wide">API Support</span>
+              <span class="text-[9px] text-slate-400 font-bold block mt-0.5 leading-none">FOR BULK RESELLERS</span>
+            </div>
+          </div>
+          <!-- Badge 4 -->
+          <div class="flex items-center gap-3 p-3.5 bg-indigo-50/30 dark:bg-slate-950/40 rounded-2xl border border-indigo-500/5 hover:border-indigo-500/10 hover:scale-[1.02] transition-all duration-300">
+            <span class="text-lg shrink-0">📞</span>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-wide">24×7 Support</span>
+              <span class="text-[9px] text-slate-400 font-bold block mt-0.5 leading-none">WHATSAPP &amp; TELEGRAM</span>
+            </div>
+          </div>
+          <!-- Badge 5 -->
+          <div class="flex items-center gap-3 p-3.5 bg-indigo-50/30 dark:bg-slate-950/40 rounded-2xl border border-indigo-500/5 hover:border-indigo-500/10 hover:scale-[1.02] transition-all duration-300">
+            <span class="text-lg shrink-0">💎</span>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-wide">High Quality</span>
+              <span class="text-[9px] text-slate-400 font-bold block mt-0.5 leading-none">STABLE SERVICE</span>
+            </div>
+          </div>
+          <!-- Badge 6 -->
+          <div class="flex items-center gap-3 p-3.5 bg-indigo-50/30 dark:bg-slate-950/40 rounded-2xl border border-indigo-500/5 hover:border-indigo-500/10 hover:scale-[1.02] transition-all duration-300">
+            <span class="text-lg shrink-0">🔄</span>
+            <div class="min-w-0">
+              <span class="block text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-wide">Refill Available</span>
+              <span class="text-[9px] text-slate-400 font-bold block mt-0.5 leading-none">30-DAY AUTO REFILL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Self-contained Hero Countdown Timer Logic -->
+      <script>
+        (function() {
+          function updateTimer() {
+            const now = new Date();
+            const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+            const diff = endOfDay - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+            const timerEl = document.getElementById('hero-countdown-timer');
+            if (timerEl) {
+              timerEl.textContent = hours.toString().padStart(2, '0') + "h " + mins.toString().padStart(2, '0') + "m " + secs.toString().padStart(2, '0') + "s";
+            }
+          }
+          setInterval(updateTimer, 1000);
+          updateTimer();
+        })();
+      </script>
+    </section>
+
+    <!-- ------------------------------------------------------------- -->
+    <!-- VIEW 1B: ADD MONEY -->
+    <!-- ------------------------------------------------------------- -->
+    <section id="view-add-money" class="hidden space-y-6">
+      <!-- Title Header with Back Arrow -->
+      <div class="flex items-center gap-3 pb-1 pt-1.5 px-0.5">
+        <button onclick="navigateTo('home')" class="w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-2xl shadow-sm text-slate-800 dark:text-white font-bold hover:scale-105 active:scale-95 transition cursor-pointer select-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <div>
+          <h1 class="text-xl font-black text-slate-950 dark:text-white tracking-tight uppercase">ADD FUNDS</h1>
+        </div>
+      </div>
+
+      <!-- Main Add Funds Card matching screenshot 2 -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-[2rem] p-6 shadow-sm space-y-6">
+        <!-- ENTER DEPOSIT AMOUNT (₹) -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-black uppercase text-slate-850 dark:text-slate-200 tracking-wider">ENTER DEPOSIT AMOUNT (₹)</label>
+          <div class="relative">
+            <input type="number" id="add-money-amount" placeholder="Enter Deposit Amount (₹)" class="w-full px-5 py-4 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-2xl outline-none focus:border-indigo-500 text-sm font-bold placeholder-slate-400 transition" min="1">
+          </div>
+          <!-- MINIMUM / MAXIMUM LABEL with Yellow Warning triangle -->
+          <div class="flex items-center gap-1.5 text-[10px] font-bold text-amber-500 uppercase tracking-wider">
+            <span>⚠️</span>
+            <span id="min-deposit-label">Loading Minimum Limit...</span>
+          </div>
+        </div>
+
+        <!-- NEXT TO PAY BUTTON (Purple-pink gradient) -->
+        <button onclick="window.handleAddMoneyContinue()" class="w-full py-4 bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:brightness-105 text-white rounded-2xl font-extrabold text-xs uppercase tracking-widest transition shadow-md shadow-purple-200/40 dark:shadow-none active:scale-[0.98] cursor-pointer">
+          NEXT TO PAY
+        </button>
+
+        <!-- SPECIAL BONUS GUIDANCE -->
+        <div class="flex items-center justify-center gap-2.5 text-center py-0.5">
+          <span class="text-rose-500 text-xs font-black animate-bounce">⬇️</span>
+          <span class="text-[9.5px] font-black uppercase text-rose-500 dark:text-rose-400 tracking-wider">TAP SPECIAL BONUS OFFER TO AUTO-FILL</span>
+          <span class="text-rose-500 text-xs font-black animate-bounce">⬇️</span>
+        </div>
+
+        <!-- Extra Bonus Offers Grid (Matching screenshot 2) -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Chip 1: ₹30 -->
+          <button id="bonus-chip-2" onclick="window.selectAddMoneyOffer(2)" class="p-3.5 bg-amber-50/10 dark:bg-amber-950/10 border border-amber-200/50 dark:border-amber-900/20 rounded-2xl text-center transition hover:scale-[1.01] active:scale-95 flex flex-col items-center justify-center gap-1.5 select-none cursor-pointer">
+            <span id="offer-amt-2" class="text-xs font-extrabold text-slate-900 dark:text-white">₹30 Deposit</span>
+            <span id="offer-bonus-2" class="text-[9.5px] font-black text-amber-500 dark:text-amber-400">₹5 Extra Bonus</span>
+          </button>
+
+          <!-- Chip 2: ₹50 -->
+          <button id="bonus-chip-4" onclick="window.selectAddMoneyOffer(4)" class="p-3.5 bg-amber-50/10 dark:bg-amber-950/10 border border-amber-200/50 dark:border-amber-900/20 rounded-2xl text-center transition hover:scale-[1.01] active:scale-95 flex flex-col items-center justify-center gap-1.5 select-none cursor-pointer">
+            <span id="offer-amt-4" class="text-xs font-extrabold text-slate-900 dark:text-white">₹50 Deposit</span>
+            <span id="offer-bonus-4" class="text-[9.5px] font-black text-amber-500 dark:text-amber-400">₹10 Extra Bonus</span>
+          </button>
+
+          <!-- Chip 3: ₹80 -->
+          <button id="bonus-chip-3" onclick="window.selectAddMoneyOffer(3)" class="p-3.5 bg-amber-50/10 dark:bg-amber-950/10 border border-amber-200/50 dark:border-amber-900/20 rounded-2xl text-center transition hover:scale-[1.01] active:scale-95 flex flex-col items-center justify-center gap-1.5 select-none cursor-pointer">
+            <span id="offer-amt-3" class="text-xs font-extrabold text-slate-900 dark:text-white">₹80 Deposit</span>
+            <span id="offer-bonus-3" class="text-[9.5px] font-black text-amber-500 dark:text-amber-400">₹20 Extra Bonus</span>
+          </button>
+
+          <!-- Chip 4: ₹120 -->
+          <button id="bonus-chip-1" onclick="window.selectAddMoneyOffer(1)" class="p-3.5 bg-amber-50/10 dark:bg-amber-950/10 border border-amber-200/50 dark:border-amber-900/20 rounded-2xl text-center transition hover:scale-[1.01] active:scale-95 flex flex-col items-center justify-center gap-1.5 select-none cursor-pointer">
+            <span id="offer-amt-1" class="text-xs font-extrabold text-slate-900 dark:text-white">₹120 Deposit</span>
+            <span id="offer-bonus-1" class="text-[9.5px] font-black text-amber-500 dark:text-amber-400">₹30 Extra Bonus</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PENDING VERIFICATION QUEUE SECTION -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-[2rem] p-5 shadow-sm space-y-4">
+        <div class="flex items-center gap-2 border-l-4 border-indigo-500 pl-2.5 py-0.5">
+          <h2 class="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">PENDING VERIFICATION QUEUE</h2>
+        </div>
+        
+        <!-- List container -->
+        <div id="add-funds-history-list" class="space-y-3">
+          <!-- Populated dynamically inside app.js with user's deposit requests -->
+          <div class="text-center py-4">
+            <p class="text-slate-400 font-bold uppercase text-[10px]">No deposits pending</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- -->
+    <!-- VIEW 1C: PREMIUM INTEGRATED SECURE PAYMENT GATEWAY -->
+    <!-- ------------------------------------------------------------- -->
+    <section id="view-select-upi" class="hidden space-y-4 max-w-md mx-auto">
+      <!-- Top Navigation Bar / Brand Header -->
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5 pt-1.5 px-1">
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('add-money')" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 font-black text-xl transition active:scale-90">
+            ←
+          </button>
+          <h1 class="text-base font-extrabold text-slate-850 dark:text-slate-100 tracking-wider uppercase font-sans">
+            Payment Method
+          </h1>
+        </div>
+        <div class="text-right">
+          <span class="text-[8px] font-black text-slate-400 block uppercase tracking-widest">TIMEOUT IN</span>
+          <span id="gateway-timeout-timer" class="text-xs font-mono font-black text-rose-500">09:59</span>
+        </div>
+      </div>
+
+      <!-- Core Checkout Container (Matches Screenshot 1 exactly) -->
+      <div id="payment-gateway-container" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-6 shadow-xl space-y-5 overflow-hidden relative">
+        
+        <!-- Razorpay Secure APPROVED Header -->
+        <div class="flex items-center justify-between text-xs px-1 border-b border-slate-100 dark:border-slate-800/60 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-[#3b82f6] font-black tracking-wider uppercase text-[10px] font-sans">RAZORPAY SECURE</span>
+            <span class="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 font-extrabold text-[8px] uppercase px-1.5 py-0.5 rounded tracking-wider">APPROVED</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-slate-400 dark:text-slate-500 font-bold text-[10px] uppercase">
+            <span>🔒</span>
+            <span>128-bit SSL</span>
+          </div>
+        </div>
+
+        <!-- Center Amount Block inside white card with rounded borders -->
+        <div class="bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-800/80 rounded-3xl p-5 text-center space-y-1">
+          <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest">ORDER AMOUNT</span>
+          <span id="gateway-amount-display" class="block text-4xl font-black text-slate-900 dark:text-white tracking-tight font-sans">₹20.00</span>
+        </div>
+
+        <!-- Direct QR Code Container (Centered & Prominent) -->
+        <div class="flex flex-col items-center justify-center space-y-4">
+          <div class="p-4 bg-white border border-slate-200/80 rounded-[2rem] shadow-md max-w-[210px] w-full flex items-center justify-center select-none">
+            <img id="gateway-qr-img" class="w-44 h-44 object-contain rounded-2xl" src="" alt="Dynamic UPI QR Code">
+          </div>
+
+          <!-- Instant Dynamic Badge -->
+          <div class="flex items-center justify-center gap-2 text-[10px] font-black text-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/10 border border-emerald-100/50 dark:border-emerald-900/10 px-4 py-1.5 rounded-full uppercase tracking-wider">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Instant Dynamic UPI QR Code</span>
+          </div>
+        </div>
+
+        <!-- SMM UPI ID display (Hidden unless needed for copy backup) -->
+        <div class="p-3 bg-slate-50 dark:bg-slate-950/80 border border-slate-150 dark:border-slate-850 rounded-2xl flex items-center justify-between gap-3 text-xs hidden">
+          <div>
+            <span id="gateway-upi-id-display" class="font-mono text-slate-900 dark:text-white font-black select-all text-xs">smmgrowth@paytm</span>
+          </div>
+          <button type="button" onclick="window.copyGatewayUpiId()" class="py-2 px-3 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-xl text-[10px] font-black uppercase tracking-wider transition active:scale-95">
+            Copy UPI
+          </button>
+        </div>
+
+        <!-- PREMIUM ACCEPTED PAYMENT METHODS SECTION (Clean, Authentic text buttons) -->
+        <div class="space-y-3.5 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+          <div class="text-center space-y-1">
+            <span class="block text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">ACCEPTED PAYMENT METHODS / स्वीकृत भुगतान विधियां</span>
+            <span class="block text-[8.5px] font-bold text-slate-400 dark:text-slate-500">Tap your preferred app to pay directly / भुगतान के लिए किसी भी ऐप पर टैप करें</span>
+          </div>
+
+          <div class="grid grid-cols-5 gap-2 select-none">
+            <!-- PhonePe -->
+            <button type="button" onclick="window.selectGatewayUpiApp('PhonePe')" class="flex flex-col items-center justify-center h-12 rounded-xl bg-[#5f259f] hover:bg-[#4d1d82] text-white transition hover:scale-[1.02] active:scale-95 cursor-pointer shadow-sm relative overflow-hidden" title="Pay via PhonePe">
+              <span class="text-[9px] font-black uppercase tracking-wider">PhonePe</span>
+              <span class="text-[7px] text-purple-200/90 font-black mt-0.5">UPI PAY</span>
+            </button>
+
+            <!-- Google Pay -->
+            <button type="button" onclick="window.selectGatewayUpiApp('GooglePay')" class="flex flex-col items-center justify-center h-12 rounded-xl bg-[#1a73e8] hover:bg-[#155cb8] text-white transition hover:scale-[1.02] active:scale-95 cursor-pointer shadow-sm relative overflow-hidden" title="Pay via Google Pay">
+              <span class="text-[9px] font-black uppercase tracking-wider">GPay</span>
+              <span class="text-[7px] text-blue-100/90 font-black mt-0.5">GOOGLE</span>
+            </button>
+
+            <!-- Paytm -->
+            <button type="button" onclick="window.selectGatewayUpiApp('Paytm')" class="flex flex-col items-center justify-center h-12 rounded-xl bg-[#00baf2] hover:bg-[#009bca] text-white transition hover:scale-[1.02] active:scale-95 cursor-pointer shadow-sm relative overflow-hidden" title="Pay via Paytm">
+              <span class="text-[9px] font-black uppercase tracking-wider">Paytm</span>
+              <span class="text-[7px] text-sky-100/90 font-black mt-0.5">WALLET</span>
+            </button>
+
+            <!-- BHIM UPI -->
+            <button type="button" onclick="window.selectGatewayUpiApp('BHIM')" class="flex flex-col items-center justify-center h-12 rounded-xl bg-[#1a3b8b] hover:bg-[#132d6b] text-white transition hover:scale-[1.02] active:scale-95 cursor-pointer shadow-sm relative overflow-hidden" title="Pay via BHIM UPI">
+              <span class="text-[9px] font-black uppercase tracking-wider">BHIM UPI</span>
+              <span class="text-[7px] text-indigo-100/90 font-black mt-0.5">OFFICIAL</span>
+            </button>
+
+            <!-- Amazon Pay -->
+            <button type="button" onclick="window.selectGatewayUpiApp('AmazonPay')" class="flex flex-col items-center justify-center h-12 rounded-xl bg-[#ff9900] hover:bg-[#e08600] text-black transition hover:scale-[1.02] active:scale-95 cursor-pointer shadow-sm relative overflow-hidden" title="Pay via Amazon Pay">
+              <span class="text-[9px] font-black uppercase tracking-wider">AMAZON</span>
+              <span class="text-[7px] text-amber-950/80 font-black mt-0.5">PAY</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-center gap-2 text-[8px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest bg-slate-50 dark:bg-slate-900/50 py-1.5 px-3 rounded-xl border border-slate-100 dark:border-slate-800/40">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>100% Secure • All India Banks & UPI Apps Connected</span>
+          </div>
+        </div>
+
+        <!-- UTR Entry Form Container -->
+        <div class="space-y-3 pt-1">
+          <div class="space-y-2">
+            <label class="block text-[10px] font-black uppercase text-slate-800 dark:text-slate-200 tracking-wider text-center">ENTER 12-DIGIT TRANSACTION ID / UTR</label>
+            <input type="text" id="gateway-utr-input" placeholder="Enter Transaction UTR ID" class="w-full px-5 py-4 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-2xl outline-none focus:border-indigo-500 text-center text-sm font-bold placeholder-slate-400 tracking-widest transition" maxlength="12" pattern="\d{12}">
+          </div>
+
+          <!-- Bottom Action Pay Button (Verify transaction now solid red) -->
+          <button id="gateway-submit-pay-btn" onclick="window.triggerGatewaySecurePayment()" class="w-full py-4 bg-[#e11d48] hover:bg-rose-700 text-white rounded-2xl font-extrabold text-xs uppercase tracking-widest transition shadow-md shadow-rose-200/40 dark:shadow-none active:scale-[0.98] cursor-pointer">
+            VERIFY TRANSACTION NOW
+          </button>
+
+          <!-- Caution Warning -->
+          <p class="text-[9px] text-[#b91c1c] dark:text-rose-400 font-extrabold leading-normal text-center uppercase tracking-wider">
+            ⚠️ WARNING: FAKE PAYMENTS ARE NOT ACCEPTED. ACCOUNTS USING INVALID REFERENCES WILL BE SUSPENDED PERMANENTLY.
+          </p>
+        </div>
+
+        <!-- OVERLAY: SECURE GATEWAY BANK PROCESSING -->
+        <div id="gateway-processing-overlay" class="absolute inset-0 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-center text-center p-6 space-y-6 hidden z-50">
+          <div class="relative w-20 h-20 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border-4 border-t-indigo-500 border-r-indigo-500/30 border-b-indigo-500 border-l-indigo-500/10 animate-spin"></div>
+            <div class="text-3xl text-indigo-400 select-none animate-pulse">🔒</div>
+          </div>
+
+          <div class="space-y-2 max-w-xs">
+            <h3 class="text-sm font-black text-white uppercase tracking-wider">Verifying Transaction</h3>
+            <p class="text-[10px] text-slate-400 leading-normal">Securing 256-bit SSL gateway channel. Please do not refresh this page or close the browser.</p>
+          </div>
+
+          <!-- Step Progress List -->
+          <div class="w-full max-w-xs bg-slate-900 border border-slate-850 rounded-2xl p-4 text-left space-y-2.5 font-mono text-[9px] text-slate-400">
+            <div id="proc-step-1" class="flex items-center gap-2">
+              <span class="text-amber-500 animate-pulse" id="proc-dot-1">●</span>
+              <span id="proc-text-1">Initiating Bank handshake token...</span>
+            </div>
+            <div id="proc-step-2" class="flex items-center gap-2 opacity-40">
+              <span id="proc-dot-2">●</span>
+              <span id="proc-text-2">Awaiting authorized ledger clearance...</span>
+            </div>
+            <div id="proc-step-3" class="flex items-center gap-2 opacity-40">
+              <span id="proc-dot-3">●</span>
+              <span id="proc-text-3">Depositing verified balance node...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- OVERLAY: PAYMENT SUCCESS STATE -->
+        <div id="gateway-success-overlay" class="absolute inset-0 bg-slate-900 flex flex-col items-center justify-center text-center p-6 space-y-5 hidden z-50 overflow-hidden">
+          
+          <!-- Confetti Elements -->
+          <div class="absolute inset-0 pointer-events-none overflow-hidden select-none" id="gateway-confetti-container">
+            <div class="absolute w-2 h-2 rounded-sm bg-indigo-400 animate-bounce" style="top: 10%; left: 15%; transform: rotate(15deg); opacity: 0.8;"></div>
+            <div class="absolute w-2.5 h-1.5 bg-emerald-400 animate-pulse" style="top: 25%; left: 80%; transform: rotate(45deg); opacity: 0.8;"></div>
+            <div class="absolute w-2 h-2.5 rounded-full bg-yellow-400 animate-ping" style="top: 70%; left: 10%; opacity: 0.6;"></div>
+            <div class="absolute w-3 h-1 bg-red-400" style="top: 80%; left: 75%; transform: rotate(-30deg); opacity: 0.7;"></div>
+            <div class="absolute w-2 h-2 rounded-sm bg-pink-400" style="top: 40%; left: 30%; transform: rotate(80deg); opacity: 0.7;"></div>
+            <div class="absolute w-2.5 h-2.5 bg-purple-400" style="top: 50%; left: 85%; transform: rotate(115deg); opacity: 0.8;"></div>
+            <div class="absolute w-2 h-1.5 rounded-full bg-blue-400" style="top: 15%; left: 60%; opacity: 0.7;"></div>
+          </div>
+
+          <div class="relative flex items-center justify-center">
+            <div class="absolute w-24 h-24 rounded-full bg-emerald-500/10 animate-ping"></div>
+            <div class="absolute w-16 h-16 rounded-full bg-emerald-500/20 animate-pulse"></div>
+            <div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-emerald-500/30">
+              ✓
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <h2 id="gateway-status-header" class="text-base font-black text-amber-500 uppercase tracking-widest">REQUEST SUBMITTED</h2>
+            <p id="gateway-success-amount" class="text-2xl font-black text-white tracking-tight">₹0.00</p>
+          </div>
+
+          <!-- Transaction details receipt list -->
+          <div class="w-full max-w-xs bg-slate-950 border border-slate-850 rounded-2xl p-4 text-left space-y-2 text-[10px]">
+            <div class="flex justify-between">
+              <span class="text-slate-500 font-bold uppercase tracking-wider text-[8px]">RECIPIENT</span>
+              <span class="text-slate-300 font-black uppercase" id="receipt-merchant">SHUBH SMM GATEWAY</span>
+            </div>
+            <div class="flex justify-between border-t border-slate-900 pt-1.5">
+              <span class="text-slate-500 font-bold uppercase tracking-wider text-[8px]">TRANSACTION UTR</span>
+              <span class="text-slate-300 font-mono font-bold text-[9px] uppercase" id="receipt-txn-id">TXN84918201932</span>
+            </div>
+            <div class="flex justify-between border-t border-slate-900 pt-1.5">
+              <span class="text-slate-500 font-bold uppercase tracking-wider text-[8px]">GATEWAY STATUS</span>
+              <span id="receipt-status-badge" class="text-amber-500 font-black uppercase text-[9px] flex items-center gap-1">🟡 PENDING APPROVAL</span>
+            </div>
+            <div class="flex justify-between border-t border-slate-900 pt-1.5" id="receipt-bonus-row">
+              <span class="text-slate-500 font-bold uppercase tracking-wider text-[8px]">BONUS EXTRA</span>
+              <span class="text-emerald-400 font-black uppercase text-[9px]" id="receipt-bonus-amount">+₹30.00</span>
+            </div>
+          </div>
+
+          <button onclick="window.confirmAndClaimDeposit()" class="w-full max-w-xs py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full font-black text-xs uppercase tracking-widest transition shadow-md shadow-indigo-500/20 active:scale-95">
+            Confirm & Return to Dashboard ⚡
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- -->
+    <!-- VIEW 2: SERVICES LIST -->
+    <!-- ------------------------------------------------------------- -->
+    <section id="view-services" class="hidden space-y-4">
+      <!-- Title Header with Back Arrow -->
+      <div class="flex items-center gap-3 pb-1 pt-1.5 px-0.5">
+        <button onclick="navigateTo('home')" class="w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-2xl shadow-sm text-slate-800 dark:text-white font-bold hover:scale-105 active:scale-95 transition cursor-pointer select-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <div>
+          <h1 class="text-xl font-black text-slate-950 dark:text-white tracking-tight uppercase leading-none">Services List</h1>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">Global delivery pricing & bounds</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div class="relative">
+          <input type="text" id="services-search-input" placeholder="Search service keywords..." class="w-full pl-9 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white placeholder-slate-400 text-xs rounded-xl focus:border-indigo-500 outline-none" oninput="renderServicesList()">
+          <span class="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
+        </div>
+
+        <!-- Platform Sub Tabs Filter -->
+        <div class="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-950 rounded-2xl">
+          <button id="platform-tab-all" onclick="window.filterServicesByPlatform('all')" class="flex-1 py-1.5 text-[9px] font-black uppercase tracking-wider rounded-xl transition select-none cursor-pointer text-center text-indigo-600 dark:text-indigo-400 bg-white dark:bg-slate-900 shadow-sm border border-slate-200/40 dark:border-slate-800/40">
+            All Platforms
+          </button>
+          <button id="platform-tab-instagram" onclick="window.filterServicesByPlatform('instagram')" class="flex-1 py-1.5 text-[9px] font-black uppercase tracking-wider rounded-xl transition select-none cursor-pointer text-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">
+            Instagram
+          </button>
+          <button id="platform-tab-youtube" onclick="window.filterServicesByPlatform('youtube')" class="flex-1 py-1.5 text-[9px] font-black uppercase tracking-wider rounded-xl transition select-none cursor-pointer text-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-300">
+            YouTube
+          </button>
+        </div>
+      </div>
+
+      <div id="services-list-container" class="space-y-6">
+        <!-- JS Dyn rendering -->
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- -->
+    <!-- VIEW 3: ORDER PAGE (WIZARD - MOBILE OPTIMIZED) -->
+    <!-- ------------------------------------------------------------- -->
+    <section id="view-order" class="hidden">
+      <!-- Title Header with Back Arrow -->
+      <div class="flex items-center gap-3 pb-3 pt-1.5 px-0.5">
+        <button onclick="navigateTo('home')" class="w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-2xl shadow-sm text-slate-800 dark:text-white font-bold hover:scale-105 active:scale-95 transition cursor-pointer select-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <div>
+          <h1 class="text-xl font-black text-slate-950 dark:text-white tracking-tight uppercase leading-none">Place Order</h1>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">SMM Service Wizard</p>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-xl space-y-5">
+        
+        <!-- Wizard Progress Bar Header -->
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div class="flex items-center justify-between text-[9px] font-black text-indigo-500 uppercase tracking-widest">
+            <span id="order-wizard-step-label">STEP 1 OF 5</span>
+            <span id="order-wizard-percentage">20% COMPLETED</span>
+          </div>
+          <div class="w-full bg-slate-100 dark:bg-slate-950 h-1.5 rounded-full mt-1.5 overflow-hidden">
+            <div id="order-wizard-progress-bar" class="bg-indigo-600 h-full w-[20%] transition-all duration-300"></div>
+          </div>
+          <h1 id="order-wizard-title" class="text-base font-black text-slate-900 dark:text-white mt-1.5 uppercase">Select SMM Service</h1>
+        </div>
+
+        <form id="order-wizard-form" onsubmit="event.preventDefault();" class="space-y-4">
+          
+          <!-- STEP 1: SERVICE SELECT (पहले service select) -->
+          <div id="order-wizard-step-1" class="space-y-3.5">
+            <div>
+              <label class="block text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1.5">1. SMM Service Category</label>
+              <select id="order-category-select" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-xl focus:border-indigo-500 outline-none text-xs font-bold">
+                <!-- Loaded dynamically -->
+              </select>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-[9px] font-black text-slate-400 uppercase tracking-widest mb-0.5">2. Choose SMM Service Package</label>
+              
+              <!-- Visual list of services with customized logos! -->
+              <div id="order-visual-services-list" class="space-y-2 max-h-56 overflow-y-auto pr-1 border border-slate-200 dark:border-slate-800 rounded-xl p-2 bg-slate-50 dark:bg-slate-950">
+                <!-- Dynamically loaded visual services with logo images! -->
+              </div>
+            </div>
+
+            <!-- Hidden standard input representing selected service -->
+            <input type="hidden" id="order-service-select-value">
+
+            <div id="order-service-details-box" class="hidden bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-[11px] leading-relaxed">
+              <div id="order-details-text" class="space-y-1"></div>
+            </div>
+
+            <button type="button" onclick="window.nextWizardStep()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-1.5 transition">
+              <span>CONTINUE TO NEXT STEP</span>
+              <span>👉</span>
+            </button>
+          </div>
+
+          <!-- STEP 2: PROFILE URL & QUANTITY -->
+          <div id="order-wizard-step-2" class="hidden space-y-4">
+            <div class="p-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs space-y-1">
+              <span class="block text-[8px] font-black text-slate-400 uppercase">Selected Service Package</span>
+              <div class="flex items-center gap-2">
+                <span id="wizard-selected-srv-icon">⭐</span>
+                <span id="wizard-selected-srv-name" class="font-black text-slate-900 dark:text-white uppercase">Loading...</span>
+              </div>
+              <span id="wizard-selected-srv-price" class="block text-[10px] text-emerald-500 font-bold mt-1">₹0.00 / 1000 items</span>
+            </div>
+
+            <div>
+              <label class="block text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1.5">Profile URL / Video Link / Target URL</label>
+              <input type="url" id="order-link-input" placeholder="https://instagram.com/your_profile" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-xl focus:border-indigo-500 outline-none text-xs font-semibold">
+              <span class="text-[8px] text-slate-400 font-medium block mt-1 leading-normal">
+                Please make sure the target profile or post is set to public. Private accounts or private posts cannot receive automated growth deliveries.
+              </span>
+            </div>
+
+            <div>
+              <label class="block text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1.5">Enter Target Quantity</label>
+              <input type="number" id="order-quantity-input" placeholder="Enter quantity..." class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-xl focus:border-indigo-500 outline-none text-xs font-bold" oninput="window.calculateCharge()">
+              <span id="wizard-quantity-bounds" class="text-[9px] text-slate-400 font-medium block mt-1">Min: -- | Max: --</span>
+            </div>
+
+            <div class="p-3 bg-indigo-50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-900/40 rounded-xl flex items-center justify-between">
+              <div>
+                <span class="text-[8px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-wider block">Estimated Service Fee</span>
+                <span id="order-cost-display" class="text-xl font-black text-indigo-600 dark:text-indigo-300">₹0.00</span>
+              </div>
+              <span class="text-[9px] text-indigo-400 font-bold">INR</span>
+            </div>
+
+            <!-- Keep hidden inputs to satisfy JavaScript form values -->
+            <input type="hidden" id="order-client-name" value="Wallet User">
+            <input type="hidden" id="order-payment-reference" value="WALLET-PAYMENT">
+
+            <div class="flex gap-2.5">
+              <button type="button" onclick="window.prevWizardStep()" class="px-4 py-3 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl font-bold text-xs uppercase">
+                Back
+              </button>
+              <button type="button" id="order-submit-btn" onclick="window.submitWizardOrder()" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-black text-xs uppercase tracking-widest transition shadow-lg shadow-indigo-500/20">
+                SUBMIT SMM ORDER
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- -->
+    <!-- VIEW 4: TRACK ORDER -->
+    <!-- ------------------------------------------------------------- -->
+    <section id="view-track" class="hidden space-y-5">
+      <!-- Title Header with Back Arrow -->
+      <div class="flex items-center gap-3 pb-1 pt-1.5 px-0.5">
+        <button onclick="navigateTo('home')" class="w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-2xl shadow-sm text-slate-800 dark:text-white font-bold hover:scale-105 active:scale-95 transition cursor-pointer select-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <div>
+          <h1 class="text-xl font-black text-slate-950 dark:text-white tracking-tight uppercase leading-none">Track Order</h1>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">Check SMM order delivery status</p>
+        </div>
+      </div>
+
+      <form id="track-form" class="flex gap-2 bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl">
+        <input type="text" id="track-search-input" required placeholder="Paste Order ID or UTR Reference..." class="flex-1 bg-transparent border-none text-slate-900 dark:text-white text-xs outline-none px-3 py-2">
+        <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold tracking-wide transition shadow-md">
+          Track
+        </button>
+      </form>
+
+      <div id="track-results" class="fade-in space-y-5"></div>
+    </section>
+
+    <!-- ------------------------------------------------------------- -->
+    <!-- VIEW 5: FAQ -->
+    <!-- ------------------------------------------------------------- -->
+    <section id="view-faq" class="hidden space-y-6">
+      <!-- Title Header with Back Arrow -->
+      <div class="flex items-center gap-3 pb-1 pt-1.5 px-0.5">
+        <button onclick="navigateTo('home')" class="w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-2xl shadow-sm text-slate-800 dark:text-white font-bold hover:scale-105 active:scale-95 transition cursor-pointer select-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <div>
+          <h1 class="text-xl font-black text-slate-950 dark:text-white tracking-tight uppercase leading-none">FAQ Guide</h1>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">Frequently Asked Questions</p>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-xs font-black uppercase text-slate-400 tracking-wider mb-4">Frequently Asked Questions</h3>
+        <div id="faq-container" class="space-y-3">
+          <!-- JS Dyn list -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- -->
+    <!-- VIEW 6: CONTACT -->
+    <!-- ------------------------------------------------------------- -->
+    <section id="view-contact" class="hidden space-y-6">
+      <!-- Title Header with Back Arrow -->
+      <div class="flex items-center gap-3 pb-1 pt-1.5 px-0.5">
+        <button onclick="navigateTo('home')" class="w-10 h-10 flex items-center justify-center bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-2xl shadow-sm text-slate-800 dark:text-white font-bold hover:scale-105 active:scale-95 transition cursor-pointer select-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <div>
+          <h1 class="text-xl font-black text-slate-950 dark:text-white tracking-tight uppercase leading-none">Support</h1>
+          <p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mt-1">Message technicians directly regarding transactions</p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Direct channels -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3.5 shadow-xl">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2">Technical Support Channels</h3>
+          
+          <div class="space-y-2">
+            <a href="#" class="wa-link flex items-center gap-3 p-3 rounded-xl bg-emerald-950/20 hover:bg-emerald-950/40 text-emerald-400 border border-emerald-900/40 font-bold transition">
+              <span class="text-xl">💬</span>
+              <div>
+                <span class="block text-white text-xs">WhatsApp Chat Node</span>
+                <span class="block text-[8px] text-emerald-400 font-mono mt-0.5">Average Response: 1-5 mins</span>
+              </div>
+            </a>
+
+            <a href="#" class="tg-link flex items-center gap-3 p-3 rounded-xl bg-sky-950/20 hover:bg-sky-950/40 text-sky-400 border border-sky-900/40 font-bold transition">
+              <span class="text-xl">✈️</span>
+              <div>
+                <span class="block text-white text-xs">Telegram Bot Broadcast</span>
+                <span class="block text-[8px] text-sky-400 font-mono mt-0.5">Realtime social alerts</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="flex justify-between items-center text-[10px] text-slate-500 pt-3 border-t border-slate-200 dark:border-slate-800 mt-2 hidden">
+            <span>Merchant Handle:</span>
+            <span id="contact-upi" class="font-mono text-slate-300 font-bold select-all">Loading...</span>
+          </div>
+        </div>
+
+        <!-- Ticketing -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xl">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2 mb-3">Gateway Ticketing</h3>
+          <form class="space-y-3" onsubmit="event.preventDefault(); alert('Ticket indexing successful! Our support team will respond via email shortly.'); this.reset();">
+            <div>
+              <label class="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1">Full Name</label>
+              <input type="text" required class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-xl text-xs">
+            </div>
+            <div>
+              <label class="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1">Email ID</label>
+              <input type="email" required class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-xl text-xs">
+            </div>
+            <div>
+              <label class="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1">Associated Order ID (Optional)</label>
+              <input type="text" placeholder="ORD-XXXXXX" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-xl text-xs font-mono">
+            </div>
+            <div>
+              <label class="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1">Technical Support Message</label>
+              <textarea required rows="3" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-xl text-xs leading-normal"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition">
+              Submit Web Ticket
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- -->
+    <!-- VIEW 7: ADMIN LOGIN -->
+    <!-- ------------------------------------------------------------- -->
+    <section id="view-admin-login" class="hidden py-8">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-xl text-center space-y-5">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-950/50 text-indigo-400 flex items-center justify-center mx-auto border border-indigo-900/40 text-xl">
+          🔒
+        </div>
+        <div>
+          <h1 class="text-xl font-display font-black text-slate-900 dark:text-white tracking-tight">Access Restricted Node</h1>
+          <p class="text-[10px] text-slate-400 mt-1 font-semibold uppercase tracking-widest">Verify cryptographic admin keys to unlock settings</p>
+        </div>
+
+        <form id="admin-login-form" class="space-y-3.5 text-left">
+          <input type="hidden" id="admin-auth-mode" value="login">
+          <div>
+            <label class="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1">Administrative Email</label>
+            <input type="email" id="admin-email" required placeholder="admin@smmpanel.com" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-xl text-xs">
+          </div>
+          <div>
+            <label class="block text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1">Security Decryption Passcode</label>
+            <input type="password" id="admin-password" required placeholder="••••••••••••" class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-950 dark:text-white rounded-xl text-xs font-mono">
+          </div>
+          <button type="submit" id="login-submit-btn" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black tracking-widest transition shadow-lg">
+            Decrypt Control Panel
+          </button>
+          <div class="text-center pt-1.5">
+            <button type="button" id="toggle-auth-mode-btn" class="text-[10px] font-semibold text-slate-400 hover:text-indigo-400 transition" onclick="window.toggleAdminAuthMode()">
+              First time? Register new administrator account
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- -->
+    <!-- VIEW 8: ADMIN DASHBOARD PANEL -->
+    <!-- ------------------------------------------------------------- -->
+    <section id="view-admin" class="hidden space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-4">
+        <div>
+          <h1 class="text-lg font-display font-extrabold text-slate-900 dark:text-white tracking-tight">Admin Console</h1>
+          <p class="text-[9px] text-indigo-400 font-mono font-bold uppercase tracking-wider">State: Fully Connected</p>
+        </div>
+        <button id="admin-logout-btn" class="px-3 py-1.5 bg-red-950/40 text-red-300 border border-red-900/50 rounded-lg text-[10px] font-bold transition flex items-center gap-1">
+          Lock Console
+        </button>
+      </div>
+
+      <!-- Main administrative operations interface -->
+      <div id="admin-dashboard-container">
+        <!-- Loaded by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Page Footer -->
+  <footer class="mt-auto border-t border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-950 transition-colors duration-300 py-6">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col items-center gap-4 text-center">
+      <div>
+        <h4 class="font-brand font-black text-slate-900 dark:text-white text-xs tracking-wider flex items-center justify-center gap-1.5 uppercase">
+          <span class="w-2 h-2 rounded bg-red-500 animate-pulse"></span>
+          <span class="site-title">SHUBH SMM</span>
+        </h4>
+        <p id="footer-desc" class="text-[9px] text-slate-500 mt-1 max-w-xs font-semibold leading-normal"></p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-[9px] text-slate-500 font-black uppercase tracking-widest">
+        <a href="#" data-route="home" class="hover:text-indigo-500 transition">Home</a>
+        <a href="#" data-route="services" class="hover:text-indigo-500 transition">Services</a>
+        <a href="#" data-route="order" class="hover:text-indigo-500 transition">New Order</a>
+        <a href="#" data-route="contact" class="hover:text-indigo-500 transition">Support</a>
+        <a href="#" onclick="window.showTermsModal()" class="hover:text-indigo-500 transition opacity-65">Terms</a>
+        <!-- Admin Console link removed as per user request -->
+      </div>
+      <div id="footer-copyright-trigger" class="text-[8px] text-slate-500 font-mono font-bold uppercase tracking-widest leading-none cursor-pointer select-none">
+        &copy; 2026 <span class="site-title font-sans">SHUBH SMM</span>. ALL RIGHTS RESERVED
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- ------------------------------------------------------------- -->
+  <!-- MODAL 0: CHECK BALANCE / DEPOSIT ALERT -->
+  <!-- ------------------------------------------------------------- -->
+  <div id="check-balance-modal" onclick="if(event.target === this) this.classList.add('hidden')" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-white border border-slate-100 rounded-[2rem] p-7 text-center space-y-4 max-w-[290px] sm:max-w-sm w-full shadow-2xl animate-scale-up">
+      <!-- Gold/Yellow Credit Card Icon from the screenshot -->
+      <div class="flex justify-center py-2">
+        <div class="w-16 h-10 bg-[#ffbc03] rounded-md flex flex-col justify-between py-1.5 shadow-sm relative overflow-hidden border border-amber-400/30">
+          <!-- Magnetic stripe -->
+          <div class="w-full h-2.5 bg-[#202020]"></div>
+          <!-- Signature/chip placeholder lines -->
+          <div class="px-2 flex items-center justify-between">
+            <div class="w-6 h-1 bg-white rounded-sm opacity-80"></div>
+            <div class="w-2 h-1 bg-white rounded-sm opacity-80"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <h3 class="text-lg font-black text-slate-900 tracking-tight">Check Balance</h3>
+        <p class="text-[11px] sm:text-xs font-bold text-slate-500 leading-normal max-w-[240px] mx-auto">
+          Please add funds to place this order.
+        </p>
+      </div>
+
+      <div class="space-y-2.5 pt-1">
+        <button onclick="document.getElementById('check-balance-modal').classList.add('hidden'); window.navigateToAddMoney();" class="w-full py-3 bg-[#ef4444] hover:bg-[#de3737] text-white rounded-[1.25rem] text-xs font-black tracking-widest shadow-md transition-transform active:scale-95 uppercase">
+          DEPOSIT NOW
+        </button>
+        <button data-close-modal="check-balance-modal" class="w-full py-1 text-slate-400 hover:text-slate-600 rounded-full text-[10px] font-bold uppercase tracking-wider transition">
+          Go Back
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------------------- -->
+  <!-- MODAL 1: ORDER PLACEMENT SUCCESS -->
+  <!-- ------------------------------------------------------------- -->
+  <div id="order-success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-white border border-slate-100 rounded-3xl p-5 text-center space-y-4 max-w-sm w-full shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-500 border border-emerald-100 flex items-center justify-center mx-auto text-xl shadow-inner">
+        ✓
+      </div>
+      <div>
+        <h3 class="text-base font-display font-black text-slate-800 uppercase tracking-wide">Order Registered Successfully! 🎉</h3>
+        <p class="text-[11px] text-slate-500 mt-1">Our automated system is executing verification & delivery protocols.</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 text-left space-y-2 text-xs shadow-inner">
+        <div class="flex justify-between border-b border-slate-200/60 pb-1.5">
+          <span class="text-slate-400 font-extrabold uppercase text-[9px]">Order ID</span>
+          <span id="success-order-id" class="font-mono text-indigo-600 font-black"></span>
+        </div>
+        <div class="flex justify-between border-b border-slate-200/60 pb-1.5">
+          <span class="text-slate-400 font-extrabold uppercase text-[9px]">SMM Service</span>
+          <span id="success-service-name" class="text-slate-700 font-black truncate max-w-[150px]"></span>
+        </div>
+        <div class="flex justify-between border-b border-slate-200/60 pb-1.5">
+          <span class="text-slate-400 font-extrabold uppercase text-[9px]">Charged</span>
+          <span id="success-charge" class="text-emerald-600 font-black"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400 font-extrabold uppercase text-[9px]">UTR/Reference</span>
+          <span id="success-ref-id" class="font-mono text-slate-600 font-bold uppercase"></span>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <button onclick="document.getElementById('order-success-modal').classList.add('hidden'); navigateTo('track');" class="w-full py-2.5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white rounded-full text-xs font-black tracking-wide shadow-md transition-transform active:scale-95 uppercase">
+          Track Order Status
+        </button>
+        <button data-close-modal="order-success-modal" class="w-full py-1.5 bg-transparent text-slate-400 hover:text-slate-600 rounded-full text-xs font-bold transition">
+          Settle another order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------------------- -->
+  <!-- MODAL 2: ADMIN EDIT ORDER -->
+  <!-- ------------------------------------------------------------- -->
+  <div id="admin-order-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 max-w-sm w-full space-y-4 shadow-2xl">
+      <h3 class="text-base font-display font-black text-white border-b border-slate-800 pb-2">Update Order Parameters</h3>
+      
+      <div class="space-y-2 text-xs">
+        <div class="flex justify-between border-b border-slate-800/40 pb-1">
+          <span class="text-slate-500">Order ID</span>
+          <span id="edit-ord-id" class="font-mono text-white font-bold"></span>
+        </div>
+        <div class="flex justify-between border-b border-slate-800/40 pb-1">
+          <span class="text-slate-500">Client Name</span>
+          <span id="edit-ord-client" class="text-slate-300 font-bold"></span>
+        </div>
+        <div class="flex justify-between border-b border-slate-800/40 pb-1">
+          <span class="text-slate-500">Service</span>
+          <span id="edit-ord-service" class="text-slate-300 font-bold truncate max-w-[150px]"></span>
+        </div>
+        <div class="flex justify-between border-b border-slate-800/40 pb-1">
+          <span class="text-slate-500">Price Charged</span>
+          <span id="edit-ord-charge" class="text-emerald-400 font-black"></span>
+        </div>
+        <div class="flex justify-between pb-1">
+          <span class="text-slate-500">UTR ID Reference</span>
+          <span id="edit-ord-utr" class="font-mono text-slate-300 font-bold select-all"></span>
+        </div>
+      </div>
+
+      <div class="space-y-3 pt-2 border-t border-slate-800">
+        <div>
+          <label class="block text-[8px] font-bold text-slate-500 uppercase tracking-wider mb-1">Modify State</label>
+          <select id="edit-ord-status" class="w-full px-2.5 py-2 bg-slate-950 border border-slate-800 text-white rounded-xl focus:border-indigo-500 outline-none text-xs font-bold">
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[8px] font-bold text-slate-500 uppercase tracking-wider mb-1">Administrative Remarks / Tracking Reference</label>
+          <textarea id="edit-ord-remarks" rows="2" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-white rounded-xl focus:border-indigo-500 outline-none text-xs leading-normal" placeholder="Paste tracking links or reasons..."></textarea>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2 border-t border-slate-800">
+        <button data-close-modal="admin-order-modal" class="flex-1 py-2 bg-slate-800 text-slate-300 rounded-xl text-xs font-bold transition">
+          Dismiss
+        </button>
+        <button onclick="window.saveOrderChanges()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------------------- -->
+  <!-- MODAL 3: ADMIN EDIT CATEGORY -->
+  <!-- ------------------------------------------------------------- -->
+  <div id="admin-cat-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 max-w-sm w-full space-y-3.5 shadow-2xl">
+      <h3 id="edit-cat-mode" class="text-base font-display font-black text-white border-b border-slate-800 pb-2">Configure Category</h3>
+      <input type="hidden" id="edit-cat-id">
+      
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">Category Name</label>
+          <input type="text" id="edit-cat-name" placeholder="Instagram Followers" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-white rounded-xl outline-none">
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Icon ID (instagram, youtube, facebook, telegram, globe)</label>
+          <input type="text" id="edit-cat-icon" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-indigo-400 rounded-xl font-mono outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-400 mb-1">Sort Index</label>
+            <input type="number" id="edit-cat-sort" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-white rounded-xl outline-none font-bold">
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Status State</label>
+            <select id="edit-cat-active" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-white rounded-xl outline-none font-bold">
+              <option value="true">Active</option>
+              <option value="false">Disabled</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2 border-t border-slate-800">
+        <button data-close-modal="admin-cat-modal" class="flex-1 py-2 bg-slate-800 text-slate-300 rounded-xl text-xs font-bold transition">
+          Dismiss
+        </button>
+        <button onclick="window.saveCategoryChanges()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition">
+          Save Category
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------------------- -->
+  <!-- MODAL 4: ADMIN EDIT SERVICE -->
+  <!-- ------------------------------------------------------------- -->
+  <div id="admin-srv-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 max-w-sm w-full space-y-3.5 shadow-2xl">
+      <h3 id="edit-srv-mode" class="text-base font-display font-black text-white border-b border-slate-800 pb-2">Configure SMM Service</h3>
+      <input type="hidden" id="edit-srv-id">
+
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-400 mb-0.5">Category Assignment</label>
+            <select id="edit-srv-cat" class="w-full px-2 py-1.5 bg-slate-950 border border-slate-800 text-white rounded-xl outline-none font-bold">
+              <!-- options dynamic -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-0.5">Service State</label>
+            <select id="edit-srv-active" class="w-full px-2 py-1.5 bg-slate-950 border border-slate-800 text-white rounded-xl outline-none font-bold">
+              <option value="true">Active</option>
+              <option value="false">Disabled</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-400 mb-0.5">Service Pipeline Name</label>
+          <input type="text" id="edit-srv-name" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-white rounded-xl outline-none font-bold text-xs uppercase">
+        </div>
+
+        <!-- SERVICE LOGO CONFIGURATION (service ke aage logo bhi lgao, admin logo bhi change kar sake) -->
+        <div>
+          <label class="block text-slate-400 mb-0.5">Service Image Logo URL</label>
+          <input type="text" id="edit-srv-logo" placeholder="https://image.png (Optional)" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 text-indigo-400 rounded-xl outline-none font-mono text-xs">
+          <span class="text-[8px] text-slate-500 block mt-0.5">Custom JPG/PNG/SVG link. Falls back to social category icon if empty.</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-slate-400 mb-0.5">Package Price (INR)</label>
+            <input type="number" step="0.01" id="edit-srv-price" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-800 text-emerald-400 rounded-xl outline-none font-bold">
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-0.5">Min Qty</label>
+            <input type="number" id="edit-srv-min" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-800 text-white rounded-xl outline-none font-bold">
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-0.5">Max Qty</label>
+            <input type="number" id="edit-srv-max" class="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-800 text-white rounded-xl outline-none font-bold">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-400 mb-0.5">Description & Bounds</label>
+          <textarea id="edit-srv-desc" rows="3" class="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 text-white rounded-xl outline-none text-xs leading-normal"></textarea>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2 border-t border-slate-800">
+        <button data-close-modal="admin-srv-modal" class="flex-1 py-2 bg-slate-800 text-slate-300 rounded-xl text-xs font-bold transition">
+          Dismiss
+        </button>
+        <button onclick="window.saveServiceChanges()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition">
+          Save Service
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------------------- -->
+  <!-- MODAL 5: ADD FUNDS MODAL -->
+  <!-- ------------------------------------------------------------- -->
+  <div id="add-funds-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-white border border-slate-100 rounded-3xl p-5 max-w-sm w-full space-y-4 shadow-2xl text-center">
+      <div class="w-11 h-11 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center mx-auto text-xl shadow-inner">
+        💼
+      </div>
+      <div>
+        <h3 class="text-base font-display font-black text-slate-800 uppercase tracking-wide">How to Settle Funds</h3>
+        <p class="text-[11px] text-slate-500 mt-1 max-w-xs mx-auto leading-relaxed">Add credit to your SMM wallet by scanning official UPI QRs or using GPay, PhonePe, Paytm.</p>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 shadow-inner">
+        <div class="text-left text-xs space-y-2.5">
+          <div class="flex justify-between items-center bg-white px-3.5 py-2 rounded-xl border border-slate-150 shadow-sm hidden">
+            <div>
+              <span class="block text-[8px] text-slate-400 font-extrabold uppercase">UPI ID</span>
+              <span id="add-funds-upi-text" class="font-mono text-slate-800 font-black select-all">Loading...</span>
+            </div>
+            <button onclick="navigator.clipboard.writeText(document.getElementById('add-funds-upi-text').textContent); alert('UPI ID copied to clipboard!');" class="p-1.5 hover:bg-slate-50 rounded-lg border border-slate-100 transition active:scale-95" title="Copy UPI ID">
+              📋
+            </button>
+          </div>
+
+          <div class="bg-white p-3 rounded-xl border border-slate-150 space-y-1 shadow-sm">
+            <span class="block text-[9px] text-indigo-600 font-black uppercase tracking-wide">UPI Deposit Protocol</span>
+            <p class="text-slate-600 font-semibold text-[10px] leading-normal">
+              1. Scan the secure payment QR code inside SMM Panel to transfer funds.<br>
+              2. Capture the 12-digit UTR transaction ID from your bank statement receipts.<br>
+              3. Paste the UTR proof in the <b>Add Money</b> section to credit instantly!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="window.closeAddFundsModal()" class="w-full py-2.5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white rounded-full text-xs font-black tracking-wide shadow-md transition-transform active:scale-95 uppercase">
+        Return to App
+      </button>
+    </div>
+  </div>
+
+  <!-- ------------------------------------------------------------- -->
+  <!-- MAINTENANCE OVERLAY -->
+  <!-- ------------------------------------------------------------- -->
+  <div id="maintenance-overlay" class="hidden min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 text-center space-y-5">
+    <div class="w-14 h-14 rounded-2xl bg-indigo-950/40 text-indigo-400 border border-indigo-900/40 flex items-center justify-center shadow-lg animate-bounce text-xl">
+      ⚙️
+    </div>
+    <div class="space-y-1.5 max-w-sm">
+      <h1 class="text-2xl font-display font-black text-white tracking-tight">System Maintenance</h1>
+      <p class="text-xs text-slate-400 leading-normal font-semibold">Technicians are optimizing core automated gateway nodes. System will restore shortly.</p>
+    </div>
+    <button onclick="document.getElementById('maintenance-overlay').classList.add('hidden'); navigateTo('admin-login');" class="px-4 py-2 bg-slate-900 hover:bg-slate-850 text-slate-300 rounded-xl text-xs font-bold transition border border-slate-800">
+      Admin Sign In
+    </button>
+  </div>
+
+  <!-- ------------------------------------------------------------- -->
+  <!-- MODAL 6: TERMS AND CONDITIONS MODAL (Low-key and subtle) -->
+  <!-- ------------------------------------------------------------- -->
+  <div id="terms-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-2.5">
+        <h3 class="text-sm font-brand font-black text-slate-900 dark:text-white uppercase tracking-wider">Terms &amp; Disclaimer</h3>
+        <button onclick="window.closeTermsModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg font-bold">×</button>
+      </div>
+      <div class="max-h-60 overflow-y-auto space-y-3.5 pr-1 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+        <p class="font-bold text-slate-850 dark:text-slate-200 uppercase text-[10px] tracking-wide">⚠️ SMM Panel Agreement (एसएमएम पैनल एग्रीमेंट)</p>
+        
+        <div class="space-y-2">
+          <p>
+            <b>1. SMM Wallet Use (एसएमएम वॉलेट का उपयोग):</b><br>
+            All deposited funds are dedicated solely for purchasing SMM boosting services. Wallet balances are utilized automatically when placing orders.
+            <br>
+            <span class="text-slate-400 dark:text-slate-500 text-[10px]">जमा किया गया बैलेंस केवल सोशल मीडिया सर्विस खरीदने और आपके चैनल बूस्ट करने के लिए उपयोग किया जा सकता है।</span>
+          </p>
+          
+          <p>
+            <b>2. No Financial Returns (कोई वित्तीय लाभ नहीं):</b><br>
+            We do not promise or guarantee any monetary earnings, financial returns, or interest rates on your wallet balance.
+            <br>
+            <span class="text-slate-400 dark:text-slate-500 text-[10px]">आपके वॉलेट बैलेंस पर किसी भी प्रकार का ब्याज, प्रॉफिट या फाइनेंशियल रिटर्न नहीं दिया जाता है।</span>
+          </p>
+        </div>
+      </div>
+      <button onclick="window.closeTermsModal()" class="w-full py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-800 dark:text-white rounded-xl text-xs font-black tracking-wide transition uppercase">
+        I Understand / समझ गया
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts modules -->
+  <script type="module" src="./app.js"></script>
+
+</body>
+</html>
