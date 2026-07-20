@@ -3,14 +3,14 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebas
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-// Aapka bilkul naya Firebase Project (shubh-smm-new) config (Fallback)
+// Aapka bilkul naya Firebase Project (shubh-smm) config (Fallback)
 const firebaseConfig = {
-  apiKey: "AIzaSyBJaFdwTMzmrcV3oSJc35moeAHtLkKmMmY",
-  authDomain: "shubh-smm-new.firebaseapp.com",
-  projectId: "shubh-smm-new",
-  storageBucket: "shubh-smm-new.firebasestorage.app",
-  messagingSenderId: "210338313060",
-  appId: "1:514238514443:web:9c0e940b60ae1376fd0e0e" // Keep your correct web app ID format
+  apiKey: "AIzaSyDQkjQk6nmnm2U7HCAnvkD-o2CuNSX03Kg",
+  authDomain: "shubh-smm.firebaseapp.com",
+  projectId: "shubh-smm",
+  storageBucket: "shubh-smm.firebasestorage.app",
+  messagingSenderId: "269501925103",
+  appId: "1:269501925103:web:ec0273f2d364aeced8fd1a"
 };
 
 let auth = null;
